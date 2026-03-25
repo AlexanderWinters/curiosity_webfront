@@ -19,17 +19,82 @@ function renderLayout() {
     <header>
       <h1>Curiosity of Wonders</h1>
       <p>Ancient Arabic Manuscripts & Translations</p>
+      <nav>
+        <a href="#" id="nav-manuscripts" class="active">Manuscripts</a>
+        <a href="#" id="nav-about">About</a>
+      </nav>
     </header>
-    <div class="controls">
-      <label for="manuscript-select">Select Manuscript:</label>
-      <select id="manuscript-select">
-        ${manuscripts.map(m => `<option value="${m.id}">${m.title}</option>`).join('')}
-      </select>
-    </div>
-    <div id="content">
-      <div class="loading">Loading manuscript...</div>
+    <div id="view-container">
+      <div id="manuscripts-view">
+        <div class="controls">
+          <label for="manuscript-select">Select Manuscript:</label>
+          <select id="manuscript-select">
+            ${manuscripts.map(m => `<option value="${m.id}">${m.title}</option>`).join('')}
+          </select>
+        </div>
+        <div id="content">
+          <div class="loading">Loading manuscript...</div>
+        </div>
+      </div>
+      <div id="about-view" style="display: none;">
+        <div class="about-content">
+          <section>
+            <h2>About the Project</h2>
+            <p>"Curiosity of Wonders" is an academic-focused digital platform dedicated to the preservation and study of ancient Arabic manuscripts. By providing a side-by-side view of original texts and their English translations, we aim to facilitate research, comparative analysis, and a deeper understanding of historical literature.</p>
+          </section>
+          
+          <section>
+            <h2>Our Mission</h2>
+            <p>Our mission is to bridge the gap between classical Arabic scholarly traditions and modern digital accessibility. We provide researchers, students, and enthusiasts with a clean, academic interface designed for parallel reading and detailed study of historical documents.</p>
+          </section>
+
+          <section>
+            <h2>Features</h2>
+            <ul>
+              <li><strong>Parallel View:</strong> Direct comparison of original Arabic text and modern English translation.</li>
+              <li><strong>Academic Rigor:</strong> Integrated metadata and researcher footnotes for every manuscript.</li>
+              <li><strong>Accessibility:</strong> A minimalist, responsive design that works across all modern devices.</li>
+              <li><strong>Open Data:</strong> Support for multiple file formats including TXT, JSON, and CSV for flexible data management.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Contributing</h2>
+            <p>This project is designed to be easily extensible. Researchers can contribute by providing new manuscript transcriptions, translations, and annotations. For more information on how to add new content, please refer to our technical documentation.</p>
+          </section>
+        </div>
+      </div>
     </div>
   `
+
+  const navManuscripts = document.querySelector('#nav-manuscripts')
+  const navAbout = document.querySelector('#nav-about')
+  const manuscriptsView = document.querySelector('#manuscripts-view')
+  const aboutView = document.querySelector('#about-view')
+
+  navManuscripts.addEventListener('click', (e) => {
+    e.preventDefault()
+    showView('manuscripts')
+  })
+
+  navAbout.addEventListener('click', (e) => {
+    e.preventDefault()
+    showView('about')
+  })
+
+  function showView(view) {
+    if (view === 'manuscripts') {
+      manuscriptsView.style.display = 'block'
+      aboutView.style.display = 'none'
+      navManuscripts.classList.add('active')
+      navAbout.classList.remove('active')
+    } else {
+      manuscriptsView.style.display = 'none'
+      aboutView.style.display = 'block'
+      navManuscripts.classList.remove('active')
+      navAbout.classList.add('active')
+    }
+  }
 
   document.querySelector('#manuscript-select').addEventListener('change', (e) => {
     loadManuscript(e.target.value)
