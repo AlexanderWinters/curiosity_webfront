@@ -26,14 +26,32 @@
 Available manuscripts are defined in `src/main.js` within the `manuscripts` array. Each object in this array requires:
 - `id`: A unique string identifier.
 - `title`: Display name for the dropdown selector.
-- `arabicFile`: Path to the Arabic source file (relative to the root/public directory).
+- `arabicFile`: Path to the Arabic source file.
 - `translationFile`: Path to the English translation source file.
+- `metadataFile`: Path to the metadata source file.
+- `footnotesFile`: Path to the researcher footnotes source file.
 
 ### 2. Data Loading & Parsing
 The application uses the `fetch` API to retrieve files asynchronously. The `formatText` function in `src/main.js` handles three file types:
-- **.txt:** Preserves line breaks and wraps content in `<p>` tags.
-- **.json:** Parses JSON data; if it's an array, it joins elements with double line breaks.
+- **.txt:** Preserves line breaks and wraps content in `<p>` tags. It filters out empty lines.
+- **.json:** Parses JSON data; if it's an array, it joins elements with `<br><br>`. Otherwise, it returns the stringified JSON.
 - **.csv:** Splits content by newlines and wraps each line in a `<div>`.
+
+### 3. File Formatting Details
+
+#### Text Files (.txt)
+The default and recommended format. Each non-empty line is treated as a paragraph.
+- **Arabic/Translation:** Each line represents a verse, sentence, or paragraph.
+- **Metadata:** Typically formatted as `Key: Value` pairs per line.
+- **Footnotes:** Each footnote should be on its own line.
+
+#### JSON Files (.json)
+Useful for structured data or when specific line breaks are needed within a single "paragraph".
+- **Array format:** `["Paragraph 1", "Paragraph 2"]` - will be rendered with double line breaks between elements.
+- **Object format:** Rendered as a stringified JSON block (mainly for debugging or raw metadata).
+
+#### CSV Files (.csv)
+Each line in the CSV is wrapped in a `<div>`. Note that the current implementation performs a simple newline split and does not parse complex CSV structures (like quoted fields with newlines).
 
 ### 3. Layout
 The interface uses a two-column CSS Grid (`.manuscript-container`).
@@ -44,14 +62,20 @@ The layout is responsive and collapses into a single column on mobile devices (s
 ## Adding or Modifying Manuscripts
 
 ### Adding a New Manuscript
-1. **Prepare Files:** Place your source files (Arabic and Translation) into the `/data/` folder. Ensure they use one of the supported formats (.txt, .json, .csv).
+1. **Prepare Files:** Place your source files into the `/data/` folder. You need four files per manuscript:
+   - Arabic text
+   - English translation
+   - Metadata (title, author, year, etc.)
+   - Researcher footnotes
 2. **Register in `main.js`:** Add a new object to the `manuscripts` array:
    ```javascript
    {
      id: 'unique-id-here',
      title: 'Display Title',
      arabicFile: '/data/your-arabic-file.txt',
-     translationFile: '/data/your-translation-file.txt'
+     translationFile: '/data/your-translation-file.txt',
+     metadataFile: '/data/your-metadata-file.txt',
+     footnotesFile: '/data/your-footnotes-file.txt'
    }
    ```
 3. **Verify:** The new entry will automatically appear in the "Select Manuscript" dropdown.

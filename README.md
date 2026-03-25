@@ -30,12 +30,17 @@ To run this project locally, you will need [Node.js](https://nodejs.org/) instal
 
 You can easily add new manuscripts to the collection without advanced programming knowledge:
 
-1. **Prepare your text files:** Save your Arabic text and English translation as separate files (e.g., `.txt`, `.json`, or `.csv`).
+1. **Prepare your text files:** For each manuscript, you need four files:
+   - **Arabic Original:** The manuscript text in Arabic.
+   - **English Translation:** The manuscript translated into English.
+   - **Metadata:** A file containing details like title, author, year, etc. (usually one detail per line).
+   - **Footnotes:** A file containing researcher comments and annotations (one note per line).
+   - These can be `.txt` (standard), `.json`, or `.csv` files.
 2. **Place files in the `data` folder:** Move your new files into the `data/` directory.
 3. **Register the manuscript:**
    - Open `src/main.js` in a text editor.
    - Look for the `manuscripts` list at the top.
-   - Add a new entry with your manuscript's information.
+   - Add a new entry with the file paths for each category.
 4. **Refresh the website:** Your new manuscript will now be available in the dropdown selector.
 
 ## License

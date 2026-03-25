@@ -108,3 +108,31 @@ select {
   padding: 3rem;
   font-style: italic;
 }
+
+.metadata-section, .footnotes-section {
+  background: white;
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  margin-bottom: 2rem;
+}
+
+.footnotes-section {
+  margin-top: 2rem;
+  margin-bottom: 0;
+}
+
+.metadata-section h3, .footnotes-section h3 {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-top: 0;
+  font-size: 1.1rem;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.metadata-content p, .footnotes-content p {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}

@@ -6,7 +6,9 @@ const manuscripts = [
     id: 'fazil-1058',
     title: 'Fazil Ahmed Pasa 1058',
     arabicFile: '/data/Fazil Ahmed Pasa 1058 test.txt',
-    translationFile: '/data/Fazil Ahmed Pasa 1058 translation test.txt'
+    translationFile: '/data/Fazil Ahmed Pasa 1058 translation test.txt',
+    metadataFile: '/data/Fazil Ahmed Pasa 1058 metadata test.txt',
+    footnotesFile: '/data/Fazil Ahmed Pasa 1058 footnotes test.txt'
   }
 ]
 
@@ -45,19 +47,27 @@ async function loadManuscript(id) {
   }
 
   try {
-    const [arabicRes, transRes] = await Promise.all([
+    const [arabicRes, transRes, metaRes, footRes] = await Promise.all([
       fetch(manuscript.arabicFile),
-      fetch(manuscript.translationFile)
+      fetch(manuscript.translationFile),
+      fetch(manuscript.metadataFile),
+      fetch(manuscript.footnotesFile)
     ])
 
-    if (!arabicRes.ok || !transRes.ok) {
+    if (!arabicRes.ok || !transRes.ok || !metaRes.ok || !footRes.ok) {
       throw new Error('Failed to load manuscript files.')
     }
 
     const arabicText = await arabicRes.text()
     const transText = await transRes.text()
+    const metaText = await metaRes.text()
+    const footText = await footRes.text()
 
     contentDiv.innerHTML = `
+      <div class="metadata-section">
+        <h3>Manuscript Metadata</h3>
+        <div class="metadata-content">${formatText(metaText, manuscript.metadataFile)}</div>
+      </div>
       <div class="manuscript-container">
         <div class="pane">
           <h2>Arabic Original</h2>
@@ -67,6 +77,10 @@ async function loadManuscript(id) {
           <h2>English Translation</h2>
           <div class="translation-text">${formatText(transText, manuscript.translationFile)}</div>
         </div>
+      </div>
+      <div class="footnotes-section">
+        <h3>Researcher Footnotes</h3>
+        <div class="footnotes-content">${formatText(footText, manuscript.footnotesFile)}</div>
       </div>
     `
   } catch (error) {
