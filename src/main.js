@@ -40,27 +40,18 @@ function renderLayout() {
         <div class="about-content">
           <section>
             <h2>About the Project</h2>
-            <p>"Curiosity of Wonders" is an academic-focused digital platform dedicated to the preservation and study of ancient Arabic manuscripts. By providing a side-by-side view of original texts and their English translations, we aim to facilitate research, comparative analysis, and a deeper understanding of historical literature.</p>
+            <p>Tuḥfat al-ʿAjāʾib wa-Ṭurfat al-Gharāʼib is a thirteenth-century Arabic ʿajāʾib (wonder) geographical text, written by Abū-ʾl-Fidā Ismāʿīl Ibn Aḥmad ʿImād al-Dīn Ibn al-Athīr. It offers an array of geographical information, covering various countries and regions as well as rivers, seas, mountains, and islands. Although at least twenty-eight copies of this text survive, it has not seen targeted or detailed study.</p>
           </section>
           
           <section>
-            <h2>Our Mission</h2>
-            <p>Our mission is to bridge the gap between classical Arabic scholarly traditions and modern digital accessibility. We provide researchers, students, and enthusiasts with a clean, academic interface designed for parallel reading and detailed study of historical documents.</p>
+            <p>Among the geographical information which Tuḥfat al-ʿAjāʾib presents is a section on the Rūs, which also contains reflections on the peninsula of Darmūshah – something we would understand today as Denmark. It is perhaps the earliest extant Arabic geographical source to align these two places. Alongside some material not attested to elsewhere in the corpus of Arabic sources on the Rūs and the Viking world, this source contains recognisable information from earlier sources, and in turns leaves a recognisable trail within later sources on the Rūs.</p>
+            <p>Taking advantage of the opportunities presented by new source material attested to across such a broad range of manuscript witnesses, A Curiosity of Wonders seeks to edit and present Abū-ʾl-Fidā Ibn al-Athīr’s information on the Rūs and Darmūshah via as many manuscripts as possible. This project tests the value of presenting each manuscript in its own right, for the sake of emphasising the mode via which this text was disseminated. Although the textual variants are relatively minor, especially when considering such a small extract of the text, this is a particularly important exercise for the sake of grounding this text in its origins. Where most of those with an academic interest in this text will not necessarily have recourse to the Arabic, far less to manuscript copies of the text, this multi-manuscript digital edition seeks to allow these researchers to orient themselves more closely against the text’s various manuscript forms. This allows for textual multivalence to be established at the outset of this source’s study, rather than immediately prioritising the authority of one manuscript over the others.</p>
+            <p>In tandem with the publications planned for A Curiosity of Wonders, this site presents my editions and translations of Abū-ʾl-Fidā Ibn al-Athīr’s Rūs and Darmūshah, to make them accessible and comparable for researchers in both Arabic and English. The aim is that this tool will not only improve the visibility and accessibility of this source, but also encourage a different, more manuscript-focused way of working with the text. Via the various pages on this site, users will be able to view and compare the Arabic and English versions of each manuscript used, and review information about each manuscript.</p>
           </section>
-
-          <section>
-            <h2>Features</h2>
-            <ul>
-              <li><strong>Parallel View:</strong> Direct comparison of original Arabic text and modern English translation.</li>
-              <li><strong>Academic Rigor:</strong> Integrated metadata and researcher footnotes for every manuscript.</li>
-              <li><strong>Accessibility:</strong> A minimalist, responsive design that works across all modern devices.</li>
-              <li><strong>Open Data:</strong> Support for multiple file formats including TXT, JSON, and CSV for flexible data management.</li>
-            </ul>
-          </section>
-
+          
           <section>
             <h2>Contributing</h2>
-            <p>This project is designed to be easily extensible. Researchers can contribute by providing new manuscript transcriptions, translations, and annotations. For more information on how to add new content, please refer to our technical documentation.</p>
+            <p>This project was made possible thanks to funding and support from the Centre for the World in the Viking Age (WiVA), Uppsala University Centre for Digital Humanities and Social Sciences (CDHU), and the Swedish Research Institute in Istanbul (SRII).</p>
           </section>
         </div>
       </div>
